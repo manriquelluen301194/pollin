@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Real Broaster Peruano de NJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+        
+        .yellow-accent { color: #facc15; }
+        .bg-yellow-accent { background-color: #facc15; }
+        .border-yellow-accent { border-color: #facc15; }
+        .text-red-accent { color: #ef4444; }
+        .bg-red-accent { background-color: #ef4444; }
+
+        .card-glass {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #333;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-glass:hover {
+            border-color: #facc15;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(250, 204, 21, 0.1);
+        }
+        
+        .whatsapp-btn {
+            background-color: #25d366;
+            transition: all 0.3s ease;
+        }
+        
+        .category-header {
+            background: linear-gradient(90deg, #facc15 0%, transparent 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #facc15; border-radius: 10px; }
+        
+        .logo-blend {
+            mix-blend-mode: screen;
+            filter: contrast(1.2) brightness(1.1);
+            background-color: transparent;
+        }
+        
+        .hero-section {
+            background-color: #000000;
+        }
+
+        .single-line-title {
+            white-space: nowrap;
+            font-size: clamp(0.7rem, 3.5vw, 2.5rem);
+            display: inline-block;
+        }
+
+        /* Ajuste para que las imágenes ocupen todo el espacio (Cover) */
+        .food-img-container {
+            height: 260px; 
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #222;
+        }
+
+        .food-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+
+        .card-glass:hover .food-img-container img {
+            transform: scale(1.12);
+        }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- Encabezado con Frase en Amarillo y 2 Números -->
+    <header class="p-4 flex flex-col md:flex-row justify-between items-center border-b border-yellow-accent/30 bg-black/95 backdrop-blur-md sticky top-0 z-50 gap-2 md:gap-0">
+        <div class="text-sm md:text-xl font-extrabold italic yellow-accent tracking-tighter uppercase">
+            ¿Y TÚ TE LO VAS A PERDER?
+        </div>
+        <div class="flex flex-col items-center md:items-end gap-1">
+            <a href="tel:+13292039467" class="text-white flex items-center gap-2 font-black text-xs md:text-base hover:text-yellow-accent transition-colors">
+                <i class="fas fa-phone yellow-accent"></i> +1 329 203 9467
+            </a>
+            <a href="tel:+18623357984" class="text-white flex items-center gap-2 font-black text-xs md:text-base hover:text-yellow-accent transition-colors">
+                <i class="fas fa-phone yellow-accent"></i> +1 862 335 7984
+            </a>
+        </div>
+    </header>
+
+    <!-- Sección de Logo / Hero -->
+    <div class="hero-section flex flex-col items-center py-8 px-4 overflow-hidden">
+        <div class="w-64 md:w-80 mb-6 bg-black">
+            <img src="https://lh3.googleusercontent.com/d/11PdkeHujGwlI21x1Wctj-v5AjuN9Xh0b" alt="Logo El Real Broaster Peruano" class="w-full h-auto object-contain logo-blend">
+        </div>
+        <div class="text-center w-full px-2">
+            <h1 class="font-black uppercase italic tracking-tighter leading-tight single-line-title">
+                <span class="text-red-accent">EL REAL</span> 
+                <span class="text-white">BROASTER PERUANO DE</span> 
+                <span class="text-red-accent">NEW JERSEY</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-7xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Sección de Menú -->
+        <div class="lg:col-span-8">
+            <div id="menu-sections" class="space-y-12">
+                <!-- Se carga vía JS -->
+            </div>
+        </div>
+
+        <!-- Sección de Carrito / Formulario -->
+        <div class="lg:col-span-4">
+            <div class="card-glass p-6 rounded-3xl sticky top-36 shadow-2xl">
+                <h2 class="text-2xl font-black mb-6 flex items-center gap-3 italic">
+                    <i class="fas fa-shopping-cart yellow-accent"></i> TU PEDIDO
+                </h2>
+                
+                <div id="cart-items" class="mb-6 space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                    <div class="text-center py-10 opacity-50">
+                        <i class="fas fa-drumstick-bite text-4xl mb-2"></i>
+                        <p class="text-sm italic">Carrito vacío. ¡Escoge tu pollo!</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-zinc-800 pt-6 mb-8">
+                    <div class="flex justify-between text-2xl font-black">
+                        <span class="italic">TOTAL:</span>
+                        <span class="yellow-accent" id="cart-total">$0.00</span>
+                    </div>
+                </div>
+
+                <form id="order-form" class="space-y-4">
+                    <div class="flex bg-zinc-900 p-1 rounded-xl mb-4">
+                        <button type="button" onclick="setDelivery(true)" id="btn-delivery" class="flex-1 py-3 rounded-lg font-black bg-yellow-accent text-black transition-all">DELIVERY</button>
+                        <button type="button" onclick="setDelivery(false)" id="btn-recojo" class="flex-1 py-3 rounded-lg font-black text-zinc-500 transition-all">RECOJO</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <input type="text" id="cust-name" placeholder="Tu Nombre" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm focus:border-yellow-accent outline-none" required>
+                        <div id="address-container">
+                            <input type="text" id="cust-address" placeholder="Dirección en NJ" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm focus:border-yellow-accent outline-none" required>
+                        </div>
+                        <input type="tel" id="cust-phone" placeholder="Teléfono" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm focus:border-yellow-accent outline-none" required>
+                        <div id="tip-section">
+                            <label class="block text-[10px] font-bold text-yellow-accent mb-1 ml-1 uppercase">Propina para el Chofer ($)</label>
+                            <input type="number" id="cust-tip" placeholder="0.00" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm focus:border-yellow-accent outline-none">
+                        </div>
+                        <textarea id="cust-notes" placeholder="¿Cómo quieres tu pedido? (Ej: Bien frito, sin ensalada)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm h-24 focus:border-yellow-accent outline-none resize-none"></textarea>
+                    </div>
+
+                    <button type="button" onclick="sendToWhatsApp()" class="whatsapp-btn w-full py-5 rounded-2xl text-black font-black uppercase tracking-tighter flex items-center justify-center gap-3 mt-4 text-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i> PEDIR POR WHATSAPP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-20 border-t border-zinc-900 p-10 text-center">
+        <p class="text-zinc-500 text-sm mb-4 italic">SOLO PARA RECOGER O DELIVERY</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-10">
+            <span class="font-bold yellow-accent"><i class="fas fa-phone"></i> +1 329 203 9467</span>
+            <span class="font-bold yellow-accent"><i class="fas fa-phone"></i> +1 862 335 7984</span>
+        </div>
+    </footer>
+
+    <script>
+        const menuData = {
+            "BROASTERS": [
+                { id: 1, name: "EL DESPECHADO", price: 15.00, desc: "PECHO BROASTER + PAPAS + ENSALADA", img: "https://lh3.googleusercontent.com/d/1iGAYDCTjNJC7zpo1WOJ_QaJFOJhDy27m" },
+                { id: 2, name: "EL COJO", price: 15.00, desc: "PIERNA BROASTER + PAPAS + ENSALADA", img: "https://lh3.googleusercontent.com/d/15SV4eGC8k4gbEmxq-h0PwaNegn7D2mzF" },
+                { id: 3, name: "FOREVER-ALÓN", price: 15.00, desc: "ALA BROASTER + PAPAS + ENSALADA", img: "https://lh3.googleusercontent.com/d/1sPqrEiEQgPesDTkpRxwwgEtIgf8w_ZAe" }
+            ],
+            "SALCHIPAPAS": [
+                { id: 4, name: "SALCHI FIEL (CLÁSICA)", price: 13.00, desc: "PAPAS + HOT DOG", img: "https://lh3.googleusercontent.com/d/1uMoSrxPszsSaOnzTMFe6SZ7Jo64RIBbT" },
+                { id: 5, name: "SALCHI DE CONO (A LO POBRE)", price: 15.00, desc: "PAPAS + HOT DOG + HUEVO + PLÁTANO", img: "https://lh3.googleusercontent.com/d/1kbioFeGpQ3C0ntTu_ay6idnrNbJtIP4f" },
+                { id: 6, name: "SALCHI INFIEL", price: 15.00, desc: "PAPAS + HOT DOG + DOBLE HUEVO", img: "https://lh3.googleusercontent.com/d/1BWLFbTagKuZUOToKQHsDhzv-eB4EDhZj" },
+                { id: 7, name: "SALCHI CALLAO", price: 15.00, desc: "PAPAS + HARTO CHORIZO", img: "https://lh3.googleusercontent.com/d/1OQ-7nht_zCfloQ-v-J0kdeeAdZl6mqbF" },
+                { id: 8, name: "SALCHI MECHUDA", price: 15.00, desc: "PAPAS + HOT DOG + POLLO DESHILACHADO", img: "https://lh3.googleusercontent.com/d/1AW7sH_FE05ipdYXl4qSxuaMOf91-JVm4" }
+            ],
+            "BEBIDAS": [
+                { id: 9, name: "INKA", price: 2.00, desc: "SODA EN LATA", img: "https://lh3.googleusercontent.com/d/1O79KxT40AY_IZX7vJLBsduhlmvlt6NuT" },
+                { id: 10, name: "COCA-COLA", price: 2.00, desc: "SODA EN LATA", img: "https://lh3.googleusercontent.com/d/1pjh-f7WD3mbZGmywonJYNlaDOKP3mUfW" },
+                { id: 11, name: "CHICHA TU MARE", price: 5.00, desc: "VASO DE CHICHA MORADA", img: "https://lh3.googleusercontent.com/d/1KjpJOtHrbvAZR0DycgSEL6kv_SqlnmVJ" }
+            ],
+            "POSTRES (SÁBADOS Y DOMINGOS)": [
+                { id: 12, name: "LA VOLTEADA*", price: 5.00, desc: "CREMA VOLTEADA", img: "https://lh3.googleusercontent.com/d/1ONmeyHUQZmHXvhM1dvSJ597xgdc2RQ54" },
+                { id: 13, name: "FLAN*", price: 5.00, desc: "FLAN DE LA CASA", img: "https://lh3.googleusercontent.com/d/1h31R-bct0CXAeuL2wLIPfVPyfL1eEpnM" },
+                { id: 14, name: "ME QUIERO CASAR I", price: 5.00, desc: "ARROZ CON LECHE", img: "https://lh3.googleusercontent.com/d/1IdsQRijmbqqSterJ_yajYOF3JnI0nsjd" }
+            ]
+        };
+
+        let cart = {};
+        let isDelivery = true;
+
+        function renderMenu() {
+            const container = document.getElementById('menu-sections');
+            container.innerHTML = Object.keys(menuData).map(category => `
+                <section>
+                    <h2 class="text-2xl font-black mb-6 italic category-header uppercase tracking-tighter border-b border-yellow-accent/20 pb-2">
+                        ${category}
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${menuData[category].map(item => `
+                            <div class="card-glass rounded-3xl overflow-hidden flex flex-col">
+                                <div class="food-img-container">
+                                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/600x450?text=${item.name}'">
+                                </div>
+                                <div class="p-5 flex-grow">
+                                    <h3 class="font-black text-xl mb-1 uppercase italic">${item.name}</h3>
+                                    <p class="text-zinc-500 text-xs font-bold mb-6">${item.desc}</p>
+                                    <div class="flex items-center justify-between mt-auto">
+                                        <div class="flex flex-col">
+                                            <span class="text-red-accent font-black text-2xl">$${item.price.toFixed(0)}</span>
+                                        </div>
+                                        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-2xl p-1">
+                                            <button onclick="updateQty(${item.id}, -1, '${item.name}', ${item.price})" class="w-10 h-10 flex items-center justify-center hover:bg-zinc-800 rounded-xl text-yellow-accent">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <span id="qty-${item.id}" class="w-10 text-center font-black">0</span>
+                                            <button onclick="updateQty(${item.id}, 1, '${item.name}', ${item.price})" class="w-10 h-10 flex items-center justify-center hover:bg-zinc-800 rounded-xl text-yellow-accent">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `).join('');
+        }
+
+        function updateQty(id, delta, name, price) {
+            const current = cart[id] ? cart[id].qty : 0;
+            const newQty = Math.max(0, current + delta);
+            if (newQty === 0) delete cart[id];
+            else cart[id] = { name, price, qty: newQty };
+            const qtyLabel = document.getElementById(`qty-${id}`);
+            if (qtyLabel) qtyLabel.innerText = newQty;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartList = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            let total = 0;
+            const items = Object.values(cart);
+            if (items.length === 0) {
+                cartList.innerHTML = `<div class="text-center py-10 opacity-50"><p class="text-sm italic">Carrito vacío.</p></div>`;
+            } else {
+                cartList.innerHTML = items.map(item => {
+                    const sub = item.price * item.qty;
+                    total += sub;
+                    return `
+                        <div class="flex justify-between items-center bg-zinc-900/50 p-3 rounded-xl border border-zinc-800/50">
+                            <div class="text-sm">
+                                <span class="font-black yellow-accent">${item.qty}x</span> <span class="italic font-bold">${item.name}</span>
+                            </div>
+                            <span class="font-black text-red-accent">$${sub.toFixed(2)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            totalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function setDelivery(val) {
+            isDelivery = val;
+            const btnDel = document.getElementById('btn-delivery');
+            const btnRec = document.getElementById('btn-recojo');
+            const tipSec = document.getElementById('tip-section');
+            const addrCont = document.getElementById('address-container');
+            const addrInput = document.getElementById('cust-address');
+            if(isDelivery) {
+                btnDel.className = "flex-1 py-3 rounded-lg font-black bg-yellow-accent text-black transition-all";
+                btnRec.className = "flex-1 py-3 rounded-lg font-black text-zinc-500 transition-all";
+                tipSec.style.display = 'block';
+                addrCont.classList.remove('hidden');
+                addrInput.required = true;
+            } else {
+                btnRec.className = "flex-1 py-3 rounded-lg font-black bg-yellow-accent text-black transition-all";
+                btnDel.className = "flex-1 py-3 rounded-lg font-black text-zinc-500 transition-all";
+                tipSec.style.display = 'none';
+                addrCont.classList.add('hidden');
+                addrInput.required = false;
+            }
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('cust-name').value;
+            const address = document.getElementById('cust-address').value;
+            const phone = document.getElementById('cust-phone').value;
+            const notes = document.getElementById('cust-notes').value;
+            const tip = parseFloat(document.getElementById('cust-tip').value || 0);
+            if (!name || (isDelivery && !address) || !phone) {
+                alert("⚠️ Por favor completa tus datos de contacto.");
+                return;
+            }
+            const items = Object.values(cart);
+            if (items.length === 0) { alert("¡El carrito está vacío!"); return; }
+            let text = `*PEDIDO: EL REAL BROASTER PERUANO DE NJ*%0A`;
+            text += `--------------------------------%0A`;
+            items.forEach(item => { text += `✅ *${item.qty}x* ${item.name} - $${(item.price * item.qty).toFixed(2)}%0A`; });
+            let sub = items.reduce((a, b) => a + (b.price * b.qty), 0);
+            text += `--------------------------------%0A*Subtotal:* $${sub.toFixed(2)}%0A`;
+            if(isDelivery) text += `*Propina Chofer:* $${tip.toFixed(2)}%0A`;
+            text += `💰 *TOTAL:* $${(sub + tip).toFixed(2)}%0A%0A*DATOS DEL CLIENTE:*%0A👤 *Nombre:* ${name}%0A📞 *Tel:* ${phone}%0A📍 *Modo:* ${isDelivery ? 'Delivery 🚀' : 'Recojo en Local 🏪'}%0A`;
+            if(isDelivery) text += `🏠 *Dirección:* ${address}%0A`;
+            if(notes) text += `💬 *Notas:* ${notes}%0A`;
+            window.open(`https://api.whatsapp.com/send?phone=13292039467&text=${text}`, '_blank');
+        }
+
+        window.onload = renderMenu;
+    </script>
+</body>
+</html>
